@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Up · Telecel Marketplace</title>
+  <link rel="icon" href="assets/telecel_logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Telecel Marketplace Merchant Onboarding">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/telecel_logo.png" alt="Telecel logo">
+        <span class="title">Telecel Marketplace</span>
+      </a>
+      <nav class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a class="cta" href="signup.html">Sign Up</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2>Merchant Sign Up</h2>
+      <div class="progress" id="progress">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+      <form id="kybForm" class="form-wrap" action="thank-you.html" method="GET" enctype="multipart/form-data" onsubmit="return validateFinal();">
+        <!-- Step 1: Account Details -->
+        <div class="form-card step-pane" data-step="1">
+          <h3>Account Details</h3>
+          <div class="row">
+            <div>
+              <label for="fullName">Full Name</label>
+              <input id="fullName" name="fullName" required placeholder="e.g., Ama Mensah">
+            </div>
+            <div>
+              <label for="businessName">Business Name</label>
+              <input id="businessName" name="businessName" required placeholder="e.g., Ama's Groceries">
+            </div>
+            <div>
+              <label for="email">Email Address</label>
+              <input id="email" type="email" name="email" required placeholder="name@example.com">
+            </div>
+            <div>
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" required placeholder="+233 50 000 8680">
+              <small class="input-hint">Use Ghana format. Example: +233501234567</small>
+            </div>
+            <div>
+              <label for="password">Create Password</label>
+              <input id="password" name="password" type="password" minlength="8" required>
+            </div>
+            <div>
+              <label for="confirmPassword">Confirm Password</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" minlength="8" required>
+            </div>
+          </div>
+          <div>
+            <label for="ref">How did you hear about us?</label>
+            <select id="ref" name="ref">
+              <option value="">Select…</option>
+              <option value="agent">Referral – Agent</option>
+              <option value="sales">Referral – Sales Team</option>
+              <option value="social">Social Media</option>
+              <option value="ads">Ads</option>
+              <option value="linkedin">LinkedIn</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 2: Business Information -->
+        <div class="form-card step-pane" data-step="2" style="display:none">
+          <h3>Business Information</h3>
+          <div class="row">
+            <div>
+              <label for="legalName">Legal Business Name</label>
+              <input id="legalName" name="legalName" required>
+            </div>
+            <div>
+              <label for="bizType">Business Type</label>
+              <select id="bizType" name="bizType" required>
+                <option value="">Select…</option>
+                <option>Restaurant</option>
+                <option>Supermarket</option>
+                <option>Pharmacy</option>
+                <option>Electronics Store</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="category">What do you sell?</label>
+              <select id="category" name="category" required>
+                <option value="">Select…</option>
+                <option>Groceries</option>
+                <option>Food</option>
+                <option>Electronics</option>
+                <option>Mobile phones</option>
+                <option>Home & Office</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="address">Full Business Address</label>
+              <input id="address" name="address" required placeholder="Street, City">
+            </div>
+            <div>
+              <label for="ghanaPost">Ghana Post GPS</label>
+              <input id="ghanaPost" name="ghanaPost" placeholder="e.g., GA-123-4567">
+            </div>
+            <div>
+              <label for="tin">Tax Identification Number (TIN)</label>
+              <input id="tin" name="tin" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Documents -->
+        <div class="form-card step-pane" data-step="3" style="display:none">
+          <h3>Documents</h3>
+          <p class="notice">Please upload clear photos or scans. Max file size 5MB. Allowed: JPG, PNG, PDF.</p>
+          <div class="row">
+            <div>
+              <label for="ownerId">Government ID (Owner)</label>
+              <input id="ownerId" name="ownerId" type="file" accept=".jpg,.jpeg,.png,.pdf" required>
+            </div>
+            <div>
+              <label for="regCert">Business Registration Certificate</label>
+              <input id="regCert" name="regCert" type="file" accept=".jpg,.jpeg,.png,.pdf" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Payment Details & Agreement -->
+        <div class="form-card step-pane" data-step="4" style="display:none">
+          <h3>Payment Details &amp; Agreement</h3>
+          <div class="row">
+            <div>
+              <label for="tName">TCASH Account Name</label>
+              <input id="tName" name="tName" required>
+            </div>
+            <div>
+              <label for="tTill">TCASH Till Number</label>
+              <input id="tTill" name="tTill" required>
+            </div>
+          </div>
+          <div>
+            <label><input type="checkbox" id="agree1" required> I agree to the Telecel Marketplace Merchant Agreement &amp; Terms of Service.</label>
+          </div>
+          <div>
+            <label><input type="checkbox" id="agree2" required> I confirm that all the information provided is true and accurate.</label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="prevBtn">Back</button>
+          <div>
+            <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+            <button type="submit" class="btn btn-primary" id="submitBtn" style="display:none">Submit Application for Review</button>
+          </div>
+        </div>
+        <p id="formMsg" class="notice"></p>
+      </form>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="grid">
+        <div>
+          <strong>Telecel Marketplace for Business</strong><br>
+          <small class="muted">© 2025 Telecel Marketplace. All rights reserved.</small>
+        </div>
+        <div>
+          <div>Contact: <a href="mailto:merchant.support@telecelmarketplace.com">merchant.support@telecelmarketplace.com</a> · +233 500 008 680</div>
+          <div style="margin-top:6px"><a href="#">Terms of Service</a> · <a href="#">Privacy Policy</a></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
